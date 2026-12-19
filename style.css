@@ -15,7 +15,7 @@ body.dark-mode {
   --body-bg: #121212;
   --card-bg: #2d3748;
   --text-color: #e0e0e0;
-  --link-color: #5ea8e6;
+  --link-color: #8ecaff;
 }
 
 body {
@@ -70,7 +70,7 @@ section.py-5.bg-light small {
 .hero .logo {
   background-color: #3064ac;
   padding: 4rem 6rem;
-  max-width: 600px;
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
   /* Center the logo container */
@@ -92,7 +92,7 @@ section.py-5.bg-light small {
 .timeline-card {
   background: var(--card-bg);
   flex: 0 0 320px;
-  margin-right: 2rem;
+  margin-inline-end: 2rem;
   scroll-snap-align: start;
 }
 
@@ -102,10 +102,7 @@ section.py-5.bg-light small {
 }
 
 .timeline-text {
-  max-height: 0;
-  overflow: hidden;
   margin: 0;
-  transition: max-height 0.3s ease-out, margin 0.3s ease-out;
   font-family: 'Roboto', -apple-system, "Segoe UI", sans-serif;
   color: var(--text-on-light);
 }
@@ -118,8 +115,18 @@ section.py-5.bg-light small {
   border-radius: 8px;
 }
 
-.timeline-card:hover .timeline-text {
-  max-height: 200px;
+.timeline-card:hover,
+.timeline-card:focus-within {
+  border-color: var(--link-color);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link-color) !important;
+  outline-offset: 3px;
+}
+
+.timeline:focus-visible {
+  outline-offset: -3px;
 }
 
 .timeline-text strong {
@@ -177,20 +184,20 @@ section.py-5.bg-light small {
 }
 
 .roadmap-milestone .card {
-  border-left: 5px solid var(--brand-blue);
+  border-inline-start: 5px solid var(--brand-blue);
   width: 100%;
 }
 
 .milestone-item {
   position: relative;
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .milestone-item::before {
   content: '→';
   position: absolute;
-  left: 0;
-  color: var(--brand-blue);
+  inset-inline-start: 0;
+  color: var(--link-color);
   font-weight: bold;
 }
 
@@ -278,23 +285,8 @@ body.dark-mode .card.bg-light {
   background-color: #1a202c !important;
 }
 
-/* RTL Support */
-html[dir="rtl"] .timeline,
-.rtl-layout .timeline {
-  direction: rtl;
-}
-
-html[dir="rtl"] .milestone-item::before,
-.rtl-layout .milestone-item::before {
+html[dir="rtl"] .milestone-item::before {
   content: '←';
-  right: 0;
-  left: auto;
-}
-
-html[dir="rtl"] .roadmap-milestone .card,
-.rtl-layout .roadmap-milestone .card {
-  border-right: 5px solid var(--brand-blue);
-  border-left: none;
 }
 
 /* Media Queries */
@@ -309,12 +301,11 @@ html[dir="rtl"] .roadmap-milestone .card,
     flex-basis: auto;
     width: 100%;
     max-width: 400px;
-    margin-right: 0;
+    margin-inline-end: 0;
     margin-bottom: 1.5rem;
   }
 
   .timeline-text {
-    max-height: 200px;
     margin-top: 1rem;
   }
 
@@ -353,8 +344,7 @@ html[dir="rtl"] .roadmap-milestone .card,
     max-width: 90%;
   }
 
-  html[dir="rtl"] .roadmap-timeline::before,
-  .rtl-layout .roadmap-timeline::before {
+  html[dir="rtl"] .roadmap-timeline::before {
     right: 50%;
     left: auto;
     transform: translateX(50%);
@@ -470,4 +460,61 @@ body.dark-mode .carousel-control-next:hover {
 body.dark-mode .carousel-control-prev:hover .carousel-control-prev-icon,
 body.dark-mode .carousel-control-next:hover .carousel-control-next-icon {
   filter: brightness(0) saturate(100%) invert(19%) sepia(93%) saturate(1881%) hue-rotate(190deg) brightness(94%) contrast(101%);
+}
+
+body.dark-mode .timeline-card h2,
+body.dark-mode .modal-title,
+body.dark-mode a:not(.btn):hover {
+  color: var(--link-color);
+}
+
+body.dark-mode .btn-close {
+  filter: invert(1);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--link-color);
+  --bs-btn-border-color: var(--link-color);
+  --bs-btn-hover-bg: #005da3;
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: var(--link-color);
+}
+
+/* Keep carousel arrows clear of the text on narrow screens. */
+@media (max-width: 768px) {
+  #impactCarousel {
+    padding-bottom: 4.5rem;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .carousel-indicators {
+    margin: 0 4.5rem 1.6rem;
+  }
+
+  .carousel-item > .p-5 {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline {
+    scroll-behavior: auto;
+  }
+
+  .hover-lift,
+  .btn-intel,
+  .dark-mode-toggle {
+    transition: none;
+    transform: none !important;
+  }
 }

@@ -1,46 +1,40 @@
-/**
- * Main JavaScript functionality for Intel Sustainability timeline
- * Handles dark mode toggle and RTL support
- */
-document.addEventListener('DOMContentLoaded', function () {
-  // Dark mode toggle functionality
-  const darkModeToggle = document.getElementById('darkModeToggle');
-  const icon = darkModeToggle.querySelector('i');
+// The page can start in another language or change after browser translation.
+function updateDirection() {
+  const html = document.documentElement;
+  let rtl = false;
+  try {
+    const locale = new Intl.Locale(html.lang).maximize();
+    rtl = ['Arab', 'Hebr', 'Thaa', 'Syrc', 'Nkoo', 'Adlm'].includes(locale.script);
+  } catch {
+    // A translator may temporarily clear the language tag. Use the English layout.
+  }
+  html.dir = rtl ? 'rtl' : 'ltr';
+}
 
-  darkModeToggle.addEventListener('click', function () {
-    document.body.classList.toggle('dark-mode');
+document.addEventListener('DOMContentLoaded', () => {
+  // Enable swiping on the first slide without starting automatic rotation.
+  window.bootstrap?.Carousel.getOrCreateInstance(document.getElementById("impactCarousel"));
 
-    if (document.body.classList.contains('dark-mode')) {
-      icon.classList.remove('bi-moon-fill');
-      icon.classList.add('bi-sun-fill');
-    } else {
-      icon.classList.remove('bi-sun-fill');
-      icon.classList.add('bi-moon-fill');
-    }
+  const toggle = document.getElementById('darkModeToggle');
+  const icon = toggle.querySelector('i');
+
+  toggle.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark-mode');
+    toggle.setAttribute('aria-pressed', String(dark));
+    icon.classList.toggle('bi-moon-fill', !dark);
+    icon.classList.toggle('bi-sun-fill', dark);
   });
 
-  // Handle RTL when language changes (for Google Translate compatibility)
-  const observer = new MutationObserver(function (mutations) {
-    mutations.forEach(function (mutation) {
-      if (mutation.attributeName === 'lang') {
-        const htmlElement = document.documentElement;
-        const lang = htmlElement.getAttribute('lang');
-
-        // RTL languages list
-        const rtlLanguages = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'dv', 'ku'];
-
-        // Check if the language is RTL
-        if (rtlLanguages.some(rtlLang => lang && lang.startsWith(rtlLang))) {
-          htmlElement.setAttribute('dir', 'rtl');
-          document.body.classList.add('rtl-layout');
-        } else {
-          htmlElement.setAttribute('dir', 'ltr');
-          document.body.classList.remove('rtl-layout');
-        }
-      }
-    });
+  updateDirection();
+  new MutationObserver(updateDirection).observe(document.documentElement, {
+    attributeFilter: ['lang']
   });
 
-  // Start observing the html element for language changes
-  observer.observe(document.documentElement, { attributes: true });
+  const form = document.querySelector('.newsletter-form');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.reset();
+    document.getElementById('newsletterStatus').textContent =
+      'Valid email format. This demo didn’t send your address or subscribe you.';
+  });
 });
