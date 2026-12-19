@@ -210,7 +210,7 @@ function generateTimelineModals() {
               <div class="row mt-3">
                 <div class="col-12">
                   <div class="card bg-light p-3 mt-2">
-                    <h5 class="h6">${modal.sectionTitle}</h5>
+                    <h3 class="h6">${modal.sectionTitle}</h3>
                     <ul>
                       ${modal.bulletPoints.map(point => `<li>${point}</li>`).join('')}
                     </ul>
@@ -227,7 +227,7 @@ function generateTimelineModals() {
       </div>
     `;
 
-    modalContainer.innerHTML += modalHTML;
+    modalContainer.insertAdjacentHTML('beforeend', modalHTML);
   });
 
   document.body.appendChild(modalContainer);

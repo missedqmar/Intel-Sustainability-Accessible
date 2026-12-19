@@ -14,8 +14,8 @@
 
 <body>
   <!-- Dark Mode Toggle Button -->
-  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
-    <i class="bi bi-moon-fill"></i>
+  <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Dark mode" aria-pressed="false">
+    <i class="bi bi-moon-fill" aria-hidden="true"></i>
   </button>
 
   <!-- Header / Hero Section -->
@@ -25,8 +25,7 @@
         <div class="col-md-8">
           <img src="img/intel-header-logo.svg" alt="Intel Logo" class="logo mb-4" width="600" height="200" />
           <h1 class="display-4">Sustainability Through the Ages</h1>
-          <p class="lead text-muted">Explore Intel's journey through time, discovering how our commitment to innovation
-            has shaped a more sustainable future for technology and our planet.</p>
+          <p class="lead text-muted">A student project exploring Intel’s history and sustainability goals from 1968 to 2040.</p>
         </div>
       </div>
     </div>
@@ -36,7 +35,7 @@
   <main>
     <section class="timeline-section">
       <div class="container-fluid">
-        <div class="timeline">
+        <div class="timeline" role="region" aria-label="Intel milestones" tabindex="0">
           <!-- Card 1: 1968 -->
           <div class="timeline-card card shadow-sm">
             <div class="card-body">
@@ -49,7 +48,8 @@
                 NM Electronics to Intel Corporation, laying the foundation for
                 decades of technological innovation.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1968">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1968"
+                aria-label="Learn more about the 1968 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -67,7 +67,8 @@
                 igniting the microprocessor revolution and propelling the future
                 of computing devices.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1971">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1971"
+                aria-label="Learn more about the 1971 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -84,7 +85,8 @@
                 Launch of the 8086 processor, establishing the x86 architecture
                 that drives countless PCs and servers in the modern era.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1978">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1978"
+                aria-label="Learn more about the 1978 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -102,7 +104,8 @@
                 ushering in a new era of performance and multitasking for
                 personal computers.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1985">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal1985"
+                aria-label="Learn more about the 1985 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -121,7 +124,8 @@
                 chemical abatement, renewable energy, and energy-efficient
                 manufacturing to reverse this trend.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2006">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2006"
+                aria-label="Learn more about the 2006 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -139,7 +143,8 @@
                 Enabling) strategy and 2030 goals, aiming to drive industry-wide
                 progress on climate action, water stewardship, and waste reduction.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2020">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2020"
+                aria-label="Learn more about the 2020 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -157,7 +162,8 @@
                 gas emissions (Scope 1 and 2) across its global operations
                 by 2040, building on years of environmental initiatives.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2022">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2022"
+                aria-label="Learn more about the 2022 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -175,7 +181,8 @@
                 helping to drastically lower carbon emissions and driving progress
                 toward Intel's long-term sustainability goals.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2023">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2023"
+                aria-label="Learn more about the 2023 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -193,7 +200,8 @@
                 government officials, and industry leaders to collaborate on
                 next-generation sustainable semiconductor manufacturing.
               </p>
-              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2024">
+              <button class="btn btn-sm btn-intel mt-2" data-bs-toggle="modal" data-bs-target="#modal2024"
+                aria-label="Learn more about the 2024 milestone">
                 Learn More <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
@@ -208,9 +216,9 @@
     <section class="py-5 bg-light">
       <div class="container">
         <div class="text-center mb-5">
-          <h2 class="display-5 text-primary"><i class="bi bi-bar-chart-line"></i> Our Impact Today</h2>
+          <h2 class="display-5 text-primary"><i class="bi bi-bar-chart-line"></i> Environmental Impact</h2>
           <p class="lead text-muted">
-            A snapshot of our progress towards our 2030 and 2040 sustainability goals.
+            Selected figures from Intel’s reporting.
             All data is based on <a
               href="https://www.intel.com/content/www/us/en/corporate-responsibility/corporate-responsibility-report.html"
               target="_blank" rel="noopener">Intel's public reports</a>.
@@ -218,7 +226,7 @@
         </div>
 
         <!-- Impact Carousel -->
-        <div id="impactCarousel" class="carousel slide shadow-sm" data-bs-ride="carousel" data-bs-interval="5000">
+        <div id="impactCarousel" class="carousel slide shadow-sm" role="region" aria-label="Environmental impact">
           <!-- Carousel Indicators -->
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#impactCarousel" data-bs-slide-to="0" class="active"
@@ -232,7 +240,7 @@
           </div>
 
           <!-- Carousel Slides -->
-          <div class="carousel-inner">
+          <div class="carousel-inner" aria-live="polite">
             <!-- Carbon & Energy Slide -->
             <div class="carousel-item active">
               <!-- Use Bootstrap utility classes instead of custom CSS classes -->
@@ -246,9 +254,7 @@
                 <h3 class="h3 mb-3">Carbon & Energy</h3>
                 <p class="display-1 text-primary fw-bold mb-0">98%</p>
                 <p class="lead text-muted mb-4">Renewable Energy Usage Globally</p>
-                <p class="mb-4">Intel's commitment to renewable energy has resulted in significant reductions in our
-                  carbon footprint. By powering our operations with clean energy, we're helping to combat climate
-                  change.</p>
+                <p class="mb-4">Intel uses renewable electricity to reduce the carbon footprint of its operations.</p>
                 <small class="text-muted mb-4">Source: Intel CR Report 2024</small>
                 <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/climate-change.html"
                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
@@ -266,7 +272,7 @@
                 <h3 class="h3 mb-3">Water Stewardship</h3>
                 <p class="display-1 text-primary fw-bold mb-0">100B+</p>
                 <p class="lead text-muted mb-4">Gallons of Water Conserved</p>
-                <p class="mb-4">Water is essential to semiconductor manufacturing. Our conservation efforts and
+                <p class="mb-4">Water is essential to semiconductor manufacturing. Intel’s conservation efforts and
                   community projects are helping to ensure sustainable water resources for future generations.</p>
                 <small class="text-muted mb-4">Source: Intel ESG Report</small>
                 <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/water-stewardship.html"
@@ -285,8 +291,7 @@
                 <h3 class="h3 mb-3">Waste & Circular Economy</h3>
                 <p class="display-1 text-primary fw-bold mb-0">75K</p>
                 <p class="lead text-muted mb-4">Tons of Waste Diverted from Landfills</p>
-                <p class="mb-4">We're working toward zero waste to landfill across our global operations. Through reuse,
-                  recycling, and innovative waste management, we're reducing our environmental footprint.</p>
+                <p class="mb-4">Intel aims to divert waste from landfills through reuse and recycling.</p>
                 <small class="text-muted mb-4">Source: Intel Environmental Progress Reports</small>
                 <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/circular-economy.html"
                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
@@ -304,8 +309,7 @@
                 <h3 class="h3 mb-3">Supply Chain</h3>
                 <p class="display-1 text-primary fw-bold mb-0">98.5%</p>
                 <p class="lead text-muted mb-4">Conflict-Free Minerals</p>
-                <p class="mb-4">We're committed to responsible sourcing throughout our supply chain. Our programs help
-                  ensure that our products are manufactured with materials obtained through ethical practices.</p>
+                <p class="mb-4">Intel tracks where suppliers obtain minerals as part of its responsible sourcing program.</p>
                 <small class="text-muted mb-4">Source: Intel Supplier Responsibility Reports</small>
                 <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/supply-chain.html"
                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
@@ -328,7 +332,7 @@
 
         <!-- Carousel Navigation Text -->
         <p class="text-center text-muted mt-3">
-          <i class="bi bi-arrow-left-right"></i> Swipe or use controls to explore our impact areas
+          <i class="bi bi-arrow-left-right"></i> Swipe or use controls to explore the impact areas
         </p>
       </div>
     </section>
@@ -337,7 +341,7 @@
     <section class="py-5">
       <div class="container">
         <div class="text-center mb-5">
-          <h2 class="display-5 text-primary"><i class="bi bi-globe2"></i> Our Sustainability Pillars</h2>
+          <h2 class="display-5 text-primary"><i class="bi bi-globe2"></i> Sustainability Pillars</h2>
           <p class="lead text-muted">The foundation of Intel's approach to a more sustainable future.</p>
         </div>
 
@@ -417,8 +421,8 @@
     <section class="py-5">
       <div class="container">
         <div class="text-center mb-5">
-          <h2 class="display-5 text-primary"><i class="bi bi-map"></i> Our Path Forward</h2>
-          <p class="lead text-muted">Our ambitious goals driving sustainable innovation through 2040.</p>
+          <h2 class="display-5 text-primary"><i class="bi bi-map"></i> Looking Ahead</h2>
+          <p class="lead text-muted">Explore Intel’s sustainability goals for 2030 and 2040.</p>
         </div>
 
         <div class="roadmap-timeline">
@@ -431,7 +435,7 @@
                 <ul class="list-unstyled">
                   <li class="milestone-item mb-2">Achieve 100% renewable energy use in global manufacturing.</li>
                   <li class="milestone-item mb-2">Implement water conservation projects projected to restore over 100%
-                    of our freshwater use.</li>
+                    of Intel’s freshwater use.</li>
                   <li class="milestone-item mb-2">Create a "net positive" waste-to-landfill strategy.</li>
                 </ul>
               </div>
@@ -462,17 +466,16 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-md-8 text-center">
-            <h2 class="display-5 text-primary mb-3"><i class="bi bi-envelope"></i> Stay Informed</h2>
-            <p class="lead text-muted mb-4">Subscribe to our newsletter for the latest updates on Intel's sustainability
-              initiatives and progress.</p>
+            <h2 class="display-5 text-primary mb-3"><i class="bi bi-envelope"></i> Newsletter demo</h2>
+            <p class="lead text-muted mb-4">Try the form with a sample email address.</p>
 
             <form class="newsletter-form">
               <div class="input-group mb-3 mx-auto" style="max-width: 500px;">
-                <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address"
+                <input type="email" class="form-control" placeholder="reader@example.com" aria-label="Email address"
                   required>
-                <button class="btn btn-intel" type="submit">Subscribe</button>
+                <button class="btn btn-intel" type="submit">Check format</button>
               </div>
-              <p class="text-muted small mt-2">We respect your privacy and will never share your information.</p>
+              <p id="newsletterStatus" class="text-muted small mt-2" role="status">This demo does not send or save email addresses.</p>
             </form>
           </div>
         </div>
